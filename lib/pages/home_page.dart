@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pauseguitare/theme/app_colors.dart';
@@ -11,6 +10,8 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topPadding = max(0.0, MediaQuery.of(context).size.height / 2 - 100);
+
     return Stack(
       children: [
         Container(
@@ -25,9 +26,7 @@ class Homepage extends StatelessWidget {
         ),
         SingleChildScrollView(
           child: Container(
-            padding: EdgeInsets.only(
-              top: MediaQuery.of(context).size.height / 2 - 100,
-            ),
+            padding: EdgeInsets.only(top: topPadding),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [AppColors.secondary.withAlpha(0), AppColors.secondary],
